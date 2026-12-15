@@ -10,4 +10,12 @@ export const log = {
       error: err instanceof Error ? err.message : String(err),
       ...ctx, ts: new Date().toISOString(),
     })),
+  fatal: (msg: string, err: unknown, ctx?: Record<string, unknown>) => {
+    console.error(JSON.stringify({
+      level: "error", msg,
+      error: err instanceof Error ? err.message : String(err),
+      ...ctx, ts: new Date().toISOString(),
+    }));
+    process.exit(1);
+  },
 };

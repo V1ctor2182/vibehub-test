@@ -22,4 +22,15 @@ export class SessionStore {
   revoke(token: string): boolean {
     return this.sessions.delete(token);
   }
+
+  // Filters expired entries: the store has no background sweep, so Map.size
+  // overcounts in long-running processes.
+  sessionCount(): number {
+    const now = Date.now();
+    let count = 0;
+    for (const entry of this.sessions.values()) {
+      if (entry.expiresAt >= now) count++;
+    }
+    return count;
+  }
 }
